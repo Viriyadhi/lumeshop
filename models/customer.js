@@ -1,26 +1,24 @@
 "use strict";
 const { Model } = require("sequelize");
 module.exports = (sequelize, DataTypes) => {
-    class user extends Model {
+    class customer extends Model {
         /**
          * Helper method for defining associations.
          * This method is not a part of Sequelize lifecycle.
          * The `models/index` file will call this method automatically.
          */
         static associate(models) {
-            // define association here
+            this.hasMany(models.addresses, { as : 'addresses'})
+            this.hasOne(models.coins, {as : 'coins'})
+            this.hasMany(models.has_voucher, {as : 'has_voucher'})
+            this.belongsTo(models.orders, {as : 'orders'})
         }
     }
-    user.init({
-        name: DataTypes.STRING,
-        email: DataTypes.STRING,
-        password: DataTypes.STRING,
-        username: DataTypes.STRING,
-        birth_date: DataTypes.INTEGER,
-        phone_number: DataTypes.INTEGER,
+    customer.init({
+        user_id: DataTypes.INTEGER,
     }, {
         sequelize,
-        modelName: "user",
+        modelName: "customer",
     });
-    return user;
+    return customer;
 };

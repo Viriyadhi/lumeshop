@@ -8,12 +8,14 @@ module.exports = (sequelize, DataTypes) => {
          * The `models/index` file will call this method automatically.
          */
         static associate(models) {
-            // define association here
+            this.belongsTo(models.customer, {as : 'customer'})
+            this.belongsTo(models.reseller, {as : 'reseller'})
         }
     }
     coins.init({
         value_coins: DataTypes.INTEGER,
-        user_id: DataTypes.INTEGER,
+        reseller_id: DataTypes.INTEGER,
+        customer_id: DataTypes.INTEGER,
     }, {
         sequelize,
         modelName: "coins",
